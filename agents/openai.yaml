@@ -1,0 +1,4 @@
+interface:
+  display_name: "C++ WinUI 3 Engineering"
+  short_description: "Build, change and review native WinUI 3 desktop apps"
+  default_prompt: "Use $cpp-winui3-engineering to inspect my native WinUI 3 project, implement the requested change and verify the affected behavior."
