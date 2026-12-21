@@ -17,7 +17,7 @@ cpp-winui3-engineering/
 │   ├── work-release.md       # Workflow: preparing, packaging, and verifying Releases
 │   ├── cpp20.md              # Native C++20 rules (e.g. CPP-101)
 │   ├── cpp-winrt.md          # C++/WinRT projection rules (WINRT-101–105)
-│   ├── winui3-xaml.md        # WinUI 3 & XAML rules (XAML-101, UI-101, XAML-102)
+│   ├── winui3-xaml.md        # WinUI 3 & XAML rules (XAML-101, UI-101, XAML-102, XAML-106)
 │   ├── object-lifetime.md    # Subscriptions, suspended inputs/receivers, timers (LIFETIME-101–104)
 │   ├── threading-and-async.md# UI thread access, waits, races, shutdown (THREAD-101–105, 107)
 │   ├── win32-interop.md      # HWND, handles, errors, subclassing, callbacks, DPI (WIN32-101–107)

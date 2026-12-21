@@ -62,3 +62,12 @@ When introducing translatable UI, you **SHOULD** use stable resource keys and la
 
 - Pair `<Button x:Uid="SaveButton"/>` with `SaveButton.Content` in Resources.resw. Invariant protocol tokens and internal diagnostics can stay literal.
 - **Check** (partially automatable) — Build resources and inspect fallback, long translations, scaling and supported right-to-left layouts.
+
+## XAML-106
+
+**Declarative XAML surfaces and naming** · Native C++20 WinUI 3 surfaces (windows, `ContentDialog`, pages and user controls) authored in Visual Studio / MSBuild.
+
+When creating or extracting a dedicated WinUI 3 UI surface with form or composite layout, you **MUST** define its UI declaratively in a standard 4-file XAML item (`<Name>.xaml`, `<Name>.idl`, `<Name>.xaml.h`, `<Name>.xaml.cpp`) registered in `.vcxproj` and `.vcxproj.filters`, and name it `<Purpose><Kind>` matching its XAML base class (`*Dialog` for `ContentDialog`, `*Window` for `Window`, `*Page` for `Page`), rather than assembling its control tree imperatively in C++.
+
+- Extract a parameter `ContentDialog` as `ReconOptionDialog.{idl,xaml,xaml.h,xaml.cpp}` with layout, styles and controls in `.xaml`, keeping `.xaml.cpp` to data setup, event handlers and validation (with null guards for controls referenced during `InitializeComponent`). Simple single-message alert prompts may stay inline.
+- **Check** (partially automatable) — Inspect `.vcxproj` and `.vcxproj.filters` for matching `Page`, `Midl`, `ClInclude` and `ClCompile` entries with `DependentUpon`, verify no imperative multi-control tree remains in code-behind, and confirm MIDL/WinMD/XBF generation succeeds in Debug and Release.

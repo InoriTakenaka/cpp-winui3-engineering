@@ -31,7 +31,7 @@ Workflow IDs are starting points. Check **every applicable** MUST and MUST NOT b
 |---|---|
 | [Native C++](references/cpp20.md) | CPP-101 for borrowed storage |
 | [Projection](references/cpp-winrt.md) | WINRT-101–105 for factories, COM transfer, ABI, apartments and async consumers |
-| [WinUI and XAML](references/winui3-xaml.md) | XAML-101 for initialization, UI-101 for window ownership, XAML-102 for live data |
+| [WinUI and XAML](references/winui3-xaml.md) | XAML-101 for initialization, UI-101 for window ownership, XAML-102 for live data, XAML-106 for declarative XAML surfaces and naming |
 | [Lifetime](references/object-lifetime.md) | LIFETIME-101–104 for subscriptions, suspended inputs and receivers, timers |
 | [Scheduling](references/threading-and-async.md) | THREAD-101–105 and THREAD-107 for UI access, failed posts, obsolete results, waits, races and shutdown |
 | [Win32](references/win32-interop.md) | WIN32-101–107 for HWND, handles, errors, subclassing, callbacks and DPI |

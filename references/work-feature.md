@@ -12,10 +12,10 @@
 
 ## Add a XAML surface
 
-**Use** for windows, pages, controls, navigation, resources or data binding. Inspect matching XAML, x:Class, IDL runtime class and namespace, generated base and initializer, application resources, root, navigation policy and binding context. Read [WinUI](winui3-xaml.md) UI-101–102 and XAML-101–105, [build](msbuild.md) BUILD-102 and BUILD-110, [lifetime](object-lifetime.md) LIFETIME-101 on reactivation.
+**Use** for windows, dialogs, pages, controls, navigation, resources or data binding. Inspect matching XAML, x:Class, IDL runtime class and namespace, generated base and initializer, application resources, root, navigation policy and binding context. Read [WinUI](winui3-xaml.md) UI-101–102 and XAML-101–106, [build](msbuild.md) BUILD-102 and BUILD-110, [lifetime](object-lifetime.md) LIFETIME-101 on reactivation.
 
-1. Match the template or a working sibling. Choose a Page for real navigation, a control for repeated interaction, or a local edit. Preserve the app's existing shell and owner. Keep each window's dialog root and state distinct.
-2. Register Page, Midl, ClInclude and ClCompile items as needed. Match generator-specific associations and includes. Check whether construction already runs the initializer. Leave generated files alone.
+1. Match the template or a working sibling. Choose a `ContentDialog` (`<Purpose>Dialog`), `Window` (`<Purpose>Window`), `Page` (`<Purpose>Page`) or control matching the actual base class, and define composite UI declaratively in XAML rather than building control trees imperatively in C++ (XAML-106). Preserve the app's existing shell and owner. Keep each window's dialog root and state distinct.
+2. Register `Page`, `Midl`, `ClInclude` and `ClCompile` items (with `DependentUpon`) in both `.vcxproj` and `.vcxproj.filters`. Match generator-specific associations and includes. Check whether construction already runs the initializer. Leave generated files alone.
 3. Pick binding mode for the actual change path. Test delayed assignments, property notification, mutable collections and edits separately. Keep focus, gestures and navigation hooks local. Introduce a projected presenter only for demonstrated presentation complexity. Scope subscriptions to activity.
 
 **Finish** by checking clean generation and incremental changes where inputs changed. Launch the surface, revisit it, check late data, keyboard and automation names, contrast, scaling and localized text as relevant. Verify one delivery per event and cleanup at close.
